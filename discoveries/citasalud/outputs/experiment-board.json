@@ -1,0 +1,46 @@
+{
+  "discovery": "citasalud",
+  "generated": "2026-06-18",
+  "hypotheses": [
+    {
+      "id": "H-01",
+      "assumption": "La mayoría de los pacientes actuales de la clínica tiene WhatsApp activo y lo usa habitualmente, de modo que los recordatorios por ese canal serán efectivos.",
+      "hypothesis": "Creemos que ≥70% de los pacientes recurrentes de la clínica interactuará con recordatorios enviados por WhatsApp si les enviamos un mensaje de prueba con su consentimiento, porque J. en paciente.md lo prefiere pero representa solo el segmento más joven y digital de la base.",
+      "metric": "Tasa de respuesta o interacción de los pacientes ante un mensaje de WhatsApp de prueba dentro de los primeros 7 días.",
+      "threshold": "≥70% de los 30 pacientes contactados responde o interactúa con el mensaje dentro de 7 días del envío.",
+      "experiment": "Broadcast de WhatsApp + entrevistas dirigidas: enviar un mensaje de confirmación de cita de prueba a 30 pacientes recurrentes usando el WhatsApp personal de la recepcionista; medir tasa de respuesta en 7 días. Complementar con 5 entrevistas de 10 min a pacientes de distintos rangos de edad.",
+      "decision": "Si pasa (≥70% responden) → usar WhatsApp como canal principal en el MVP. Si falla (<70%) → evaluar canal alternativo (SMS o llamada de voz) o flujo mixto antes de comprometer la arquitectura al canal.",
+      "risk": "alto"
+    },
+    {
+      "id": "H-02",
+      "assumption": "La recepcionista M. dejará de usar el cuaderno y el Excel desde el primer día de adopción del sistema digital, sin uso paralelo que reintroduzca dobles reservas.",
+      "hypothesis": "Creemos que M. (recepcionista) registrará ≥95% de las citas nuevas exclusivamente en el sistema digital si se le provee de un flujo simple y accesible desde su puesto de trabajo, porque cualquier registro paralelo en papel o Excel neutralizaría la capacidad del sistema de prevenir dobles reservas.",
+      "metric": "Porcentaje de citas nuevas registradas únicamente en el sistema digital durante los primeros 5 días hábiles de operación.",
+      "threshold": "≥95% de las citas nuevas se registran solo en el sistema digital en los primeros 5 días hábiles, sin apariciones paralelas en cuaderno o Excel.",
+      "experiment": "Piloto Mago de Oz de 1 semana: reemplazar el cuaderno con una planilla de Google Sheets compartida en tiempo real. Al final de los 5 días, auditar cuántas citas pasaron solo por la hoja vs. cuántas aparecieron también en papel.",
+      "decision": "Si pasa (≥95% en sistema) → construir el flujo de recepcionista con confianza en la adopción. Si falla (<95%) → identificar la fricción que devuelve al cuaderno y rediseñar el flujo o agregar una alerta de inconsistencia antes de construir.",
+      "risk": "alto"
+    },
+    {
+      "id": "H-03",
+      "assumption": "El costo mensual de la API de WhatsApp Business (Meta) para el volumen de recordatorios de la clínica es asumible para una clínica pequeña.",
+      "hypothesis": "Creemos que el costo mensual de la API de WhatsApp Business será ≤5% de los ingresos mensuales de la clínica si calculamos el gasto basado en el volumen real de citas, porque el precio de Meta es por conversación iniciada y una clínica pequeña tiene un volumen acotado de pacientes mensuales.",
+      "metric": "Costo mensual proyectado de la API de WhatsApp Business como porcentaje de los ingresos mensuales estimados de la clínica.",
+      "threshold": "El costo mensual calculado es ≤5% de los ingresos mensuales de la clínica O ≤30 USD/mes.",
+      "experiment": "Desk research + entrevista de 20 min con la médico o recepcionista: obtener el volumen de citas mensual y el ingreso aproximado; calcular el costo con la tabla de precios Meta para LatAm; comparar con alternativas (Twilio SMS, WATI).",
+      "decision": "Si pasa (≤5% ingresos o ≤30 USD/mes) → comprometer la arquitectura al canal WhatsApp Business. Si falla (costo alto) → evaluar proveedor SMS de menor costo (Twilio) o plataformas de WhatsApp Business de terceros (WATI) con planes accesibles para bajo volumen.",
+      "risk": "medio"
+    },
+    {
+      "id": "H-04",
+      "assumption": "La Dra. S. definirá su disponibilidad al inicio y actualizará los bloqueos de agenda de forma consistente sin requerir intervención constante de la recepcionista.",
+      "hypothesis": "Creemos que la Dra. S. registrará los bloqueos de agenda dentro de las 2 h de surgir un imprevisto si dispone de un flujo de bloqueo de 2 pasos o menos accesible desde su celular, porque doctora.md muestra que el acceso remoto a la agenda es su dolor principal y ya usa el celular para comunicarse con la clínica.",
+      "metric": "Porcentaje de bloqueos de agenda registrados dentro de las 2 h de surgir el imprevisto, sobre el total de bloqueos necesarios en el piloto de 2 semanas.",
+      "threshold": "≥90% de los bloqueos necesarios durante el piloto de 2 semanas se registran en la agenda digital dentro de las 2 h de conocido el imprevisto.",
+      "experiment": "Piloto Mago de Oz de 2 semanas: entregar a la médico una agenda en Google Calendar compartida con la recepcionista; pedirle que bloquee sus próximos imprevistos reales mediante ese flujo. Medir tiempo de reacción y fricción con encuesta de 3 preguntas al final.",
+      "decision": "Si pasa (≥90% a tiempo) → confiar en el modelo de auto-gestión de la médico. Si falla (<90%) → agregar notificación push a la recepcionista como fallback, o requerir confirmación activa de disponibilidad semanal.",
+      "risk": "medio"
+    }
+  ]
+}
