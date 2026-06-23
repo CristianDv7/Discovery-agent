@@ -246,7 +246,7 @@ def main():
         print(f"No existe {out_dir}. ¿Corriste analyze/generate-mvp primero?", file=sys.stderr)
         sys.exit(1)
     path = build(discovery_dir)
-    print(f"✓ Reporte generado: {path}")
+    print(f"OK Reporte generado: {path}")
 
 
 if __name__ == "__main__":

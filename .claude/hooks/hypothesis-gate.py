@@ -119,17 +119,27 @@ def main():
             "  Corre primero  /discovery:generate-mvp <discovery>  para tener supuestos que probar.",
         ])
 
-    if not os.path.exists(board_path):
-        fail([
-            f"  Falta {os.path.relpath(board_path, cwd)}.",
-            "  /discovery:experiments debe escribir el tablero (board) antes que el .md.",
-        ])
-
-    try:
-        with open(board_path, encoding="utf-8") as fh:
-            board = json.load(fh)
-    except (OSError, json.JSONDecodeError, ValueError) as exc:
-        fail([f"  experiment-board.json no es JSON válido: {exc}"])
+    if target == "hypotheses.md":
+        # El .md requiere que el board ya exista en disco (se escribe primero).
+        if not os.path.exists(board_path):
+            fail([
+                f"  Falta {os.path.relpath(board_path, cwd)}.",
+                "  /discovery:experiments debe escribir el tablero (board) antes que el .md.",
+            ])
+        try:
+            with open(board_path, encoding="utf-8") as fh:
+                board = json.load(fh)
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
+            fail([f"  experiment-board.json no es JSON válido: {exc}"])
+    else:
+        # Al crear/sobrescribir el board, validamos el contenido del payload (no el disco).
+        content = (payload.get("tool_input", {}) or {}).get("content", "")
+        if not content:
+            fail(["  El contenido propuesto para experiment-board.json está vacío."])
+        try:
+            board = json.loads(content)
+        except (json.JSONDecodeError, ValueError) as exc:
+            fail([f"  El contenido propuesto no es JSON válido: {exc}"])
 
     hypotheses = board.get("hypotheses", [])
     if not hypotheses:

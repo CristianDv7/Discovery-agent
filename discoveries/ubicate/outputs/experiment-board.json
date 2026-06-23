@@ -1,0 +1,44 @@
+{
+  "hypotheses": [
+    {
+      "id": "H-01",
+      "risk": "alto",
+      "assumption": "Los consumidores buscan activamente negocios de barrio en el teléfono cuando tienen una necesidad inmediata, en lugar de depender solo de recomendaciones boca a boca o de lo que ven caminando.",
+      "hypothesis": "Creemos que al menos 6 de cada 10 consumidores de barrio intentarán buscar en el teléfono cuando necesiten un servicio local (imprimir, comer, cortarse), si perciben que existe una forma sencilla de hacerlo, porque la incertidumbre de ir sin información previa es motivación suficiente para buscar digitalmente.",
+      "metric": "Porcentaje de consumidores entrevistados que reportan haber buscado (o intentado buscar) online antes de su última visita no planificada a un negocio de barrio.",
+      "threshold": "Al menos 60% de los 15 consumidores encuestados declaran haber buscado el negocio online antes de ir, ocurrido en los últimos 30 días.",
+      "experiment": "Entrevista dirigida con 15 consumidores de barrio usando preguntas estructuradas sobre su último episodio de búsqueda de un negocio local no planificado. Duración: 20 min por sesión. Caja de tiempo: 2 semanas, costo: 0.",
+      "decision": "Si pasa: la demanda de búsqueda digital existe; continuar con H-02 y H-03 en paralelo. Si falla: el comportamiento dominante es boca a boca o visual; pivotar el canal hacia distribución push (QR en el local, enlace compartible) en lugar de búsqueda orgánica y replantear el modelo de descubrimiento."
+    },
+    {
+      "id": "H-02",
+      "risk": "alto",
+      "assumption": "El comerciante actualiza su perfil en Ubicate al menos dos veces al mes sin recordatorios externos, motivado por el ahorro de tiempo en respuestas repetitivas por WhatsApp.",
+      "hypothesis": "Creemos que el comerciante local actualizará su perfil al menos 2 veces al mes si el proceso toma menos de 2 minutos, porque el dolor de atender preguntas repetitivas por WhatsApp (horario, precios, servicios) es motivación suficiente para mantener la información vigente sin intervención externa.",
+      "metric": "Número de actualizaciones de perfil realizadas por comerciante durante los primeros 30 días desde el registro, sin recordatorio del equipo de Ubicate.",
+      "threshold": "Al menos 60% de los 10 comerciantes del piloto realizan 2 o más actualizaciones de contenido en sus primeros 30 días sin recordatorio externo.",
+      "experiment": "Mago de Oz: registrar 10 locales manualmente en una página Notion o Google Sites pública, entregar acceso de edición a cada comerciante y observar su actividad durante 30 días sin intervención. Caja de tiempo: 30 días, costo: 0.",
+      "decision": "Si pasa: el comerciante tiene motivación intrínseca para mantener el perfil; el MVP puede asumir actualización orgánica sin recordatorios. Si falla: la plataforma necesita recordatorios proactivos o una propuesta de valor más tangible para el comerciante (ver cuántas personas vieron su perfil) antes de escalar."
+    },
+    {
+      "id": "H-03",
+      "risk": "alto",
+      "assumption": "Un consumidor que llega al perfil de un local en Ubicate (horario, servicios, fotos y botón WhatsApp) toma acción concreta — va al local o escribe por WhatsApp — sin buscar información adicional en otro canal.",
+      "hypothesis": "Creemos que el consumidor que ve un perfil completo (horario actualizado, servicios, al menos una foto y botón WhatsApp) contactará o visitará el local sin buscar más, porque reducir la incertidumbre de si está abierto y si ofrece lo que necesita es suficiente para cerrar la decisión.",
+      "metric": "Porcentaje de participantes del test de concepto que declaran que con la información del perfil mostrado tomarían acción (ir o escribir) sin consultar ninguna otra fuente.",
+      "threshold": "Al menos 50% de los 10 participantes del test de concepto declaran que irían o escribirían al local solo con la información del perfil, sin buscar más.",
+      "experiment": "Test de concepto: mostrar a 10 consumidores un perfil mockup (Figma o página estática) de un negocio local real y preguntar si con esa información actuarían o qué les falta para decidir. Caja de tiempo: 1 semana, costo: 0.",
+      "decision": "Si pasa: el perfil mínimo definido es suficiente para cerrar la decisión del consumidor; construir el MVP con ese conjunto de campos. Si falla: identificar qué información concreta falta para que el consumidor decida e incorporarla al perfil antes de construir."
+    },
+    {
+      "id": "H-04",
+      "risk": "medio",
+      "assumption": "El consumidor que llega al perfil de un local en Ubicate usará el botón de WhatsApp para contactar, en lugar de llamar, ir sin avisar o abandonar la búsqueda.",
+      "hypothesis": "Creemos que al menos 4 de cada 10 consumidores que consulten el perfil de un local tocarán el botón de WhatsApp para contactar, porque WhatsApp ya es el canal de comunicación preferido con negocios locales y eliminar la fricción de buscar el número es suficiente para cerrar la brecha del primer contacto.",
+      "metric": "Tasa de clic en el botón de WhatsApp por sesión de vista de perfil en el smoke test (clics en botón WhatsApp dividido por sesiones totales).",
+      "threshold": "Al menos 40% de las sesiones de vista del perfil en el smoke test resultan en un clic al botón de WhatsApp, medido durante los primeros 14 días de distribución.",
+      "experiment": "Smoke test: crear una página estática de un negocio local real (con su permiso) con el botón de WhatsApp integrado. Distribuir el enlace en 2-3 grupos de WhatsApp del barrio y medir clics vs visitas con un acortador de URL con analytics. Caja de tiempo: 14 días, costo: 0.",
+      "decision": "Si pasa: confirma que el botón WhatsApp es suficiente como llamada a la acción principal; mantenerlo como mecanismo central de contacto en el MVP. Si falla: investigar si el consumidor prefiere ir directamente o llamar; añadir opciones alternativas de contacto (enlace a mapa con ruta, botón de llamada) y evaluar la posición del botón en la jerarquía del perfil."
+    }
+  ]
+}
